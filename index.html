@@ -34,25 +34,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px;
+      padding: 20px 16px;
       background: radial-gradient(circle at top, rgba(220, 20, 45, 0.28), transparent 58%), #160407;
     }
 
     .lock-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       background: #24070c;
       border: 1px solid rgba(255, 59, 82, 0.35);
       border-radius: 24px;
-      padding: 32px 22px;
+      padding: 28px 18px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .lock-label {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 1.6px;
       color: #ff5c70;
       margin-bottom: 10px;
       font-weight: 700;
@@ -60,37 +60,37 @@
 
     .lock-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
+      font-size: clamp(1.85rem, 6.5vw, 2.35rem);
       line-height: 1.15;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       color: #fff2f4;
     }
 
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 28px;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
     .cd-item {
       background: #330a11;
       border: 1px solid rgba(255, 59, 82, 0.28);
-      border-radius: 16px;
-      padding: 14px 6px;
+      border-radius: 14px;
+      padding: 12px 4px;
     }
 
     .cd-num {
-      font-size: 1.7rem;
+      font-size: clamp(1.25rem, 4.8vw, 1.7rem);
       font-weight: 700;
       color: #ff475e;
       font-variant-numeric: tabular-nums;
     }
 
     .cd-text {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: #e0adb5;
       margin-top: 2px;
     }
@@ -99,13 +99,13 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     input[type="password"],
     input[type="text"] {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 14px;
       border: 1px solid rgba(255, 59, 82, 0.35);
       background: #330a11;
@@ -144,19 +144,19 @@
     }
 
     .error-msg {
-      min-height: 22px;
-      font-size: 0.88rem;
+      min-height: 20px;
+      font-size: 0.86rem;
       color: #ff5c70;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     /* ==========================================
-       CORDINHA NO CANTO SUPERIOR DIREITO
+       CORDINHA COMPACTA NO CANTO SUPERIOR DIREITO
        ========================================== */
     #rope-widget {
       position: fixed;
       top: 0;
-      right: 16px;
+      right: 10px;
       z-index: 99999;
       display: none;
       flex-direction: column;
@@ -166,8 +166,8 @@
     }
 
     .rope-top-cap {
-      width: 24px;
-      height: 12px;
+      width: 20px;
+      height: 10px;
       background: #b91c1c;
       border: 2px solid #fca5a5;
       border-top: none;
@@ -176,8 +176,8 @@
     }
 
     .rope-line {
-      width: 7px;
-      height: 85px;
+      width: 6px;
+      height: 70px;
       background: repeating-linear-gradient(
         180deg,
         #ef4444 0px,
@@ -191,19 +191,19 @@
     }
 
     .rope-knob {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ff4d61, #990b1d);
-      border: 3px solid #ffe4e8;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 18px rgba(239, 68, 68, 0.65);
+      border: 2.5px solid #ffe4e8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75), 0 0 14px rgba(239, 68, 68, 0.55);
       cursor: grab;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1rem;
       margin-top: -2px;
     }
 
@@ -213,17 +213,39 @@
     }
 
     .rope-label {
-      margin-top: 8px;
+      margin-top: 6px;
       background: #2b070e;
       border: 1px solid #ff4d61;
       color: #ffe4e8;
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
       pointer-events: none;
+    }
+
+    /* BOTÃO DISCRETO DE MÚSICA NO CANTO INFERIOR DIREITO */
+    #music-toggle {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 99998;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 92, 112, 0.45);
+      background: rgba(36, 7, 12, 0.9);
+      color: #fff2f4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
     }
 
     /* SITE PRINCIPAL */
@@ -237,110 +259,115 @@
 
     #scroll-content {
       will-change: transform;
-      padding-bottom: 130px;
+      padding-bottom: 140px;
     }
 
+    /* Espaçamento equilibrado e centralizado para celular e desktop */
     .container {
-      max-width: 680px;
+      width: 100%;
+      max-width: 660px;
       margin: 0 auto;
-      padding: 56px 68px 48px 20px;
+      padding: 44px 54px 40px 16px;
     }
 
     .hero-letter {
       background: #24070c;
       border: 1px solid rgba(255, 59, 82, 0.32);
-      border-radius: 26px;
-      padding: 36px 24px;
-      margin-bottom: 52px;
+      border-radius: 22px;
+      padding: 28px 18px;
+      margin-bottom: 42px;
       text-align: center;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
     .hero-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.75rem, 4.5vw, 2.45rem);
+      font-size: clamp(1.5rem, 5.6vw, 2.3rem);
       font-weight: 700;
       line-height: 1.32;
       color: #fff2f4;
     }
 
     .section-block {
-      margin-bottom: 56px;
+      margin-bottom: 44px;
     }
 
     .section-heading {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
+      font-size: clamp(1.65rem, 6vw, 2rem);
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #ff5c70;
+      text-align: center;
     }
 
     .section-sub {
       color: #e0adb5;
-      font-size: 0.94rem;
-      margin-bottom: 22px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      text-align: center;
     }
 
     /* QUIZ DE 5 PERGUNTAS COM 2 CHANCES */
     .quiz-card {
       background: #24070c;
       border: 1px solid rgba(255, 59, 82, 0.28);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 14px;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
     }
 
     .q-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
     .q-number {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.3px;
       color: #ff5c70;
       font-weight: 700;
     }
 
     .q-chances {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: #ffd6dc;
       background: #330a11;
       border: 1px solid rgba(255, 92, 112, 0.3);
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-weight: 600;
     }
 
     .q-title {
       font-weight: 600;
-      font-size: 1.05rem;
-      margin-bottom: 14px;
+      font-size: 1rem;
+      margin-bottom: 12px;
       color: #fff2f4;
+      text-align: left;
     }
 
     .text-answer-row {
       display: flex;
+      flex-direction: column;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .text-answer-row input {
-      flex: 1;
-      min-width: 190px;
-      text-align: left;
+      width: 100%;
+      text-align: center;
       padding: 12px 14px;
       font-size: 0.95rem;
     }
 
     .check-text-btn {
-      padding: 12px 18px;
+      width: 100%;
+      padding: 12px 16px;
       border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, #e11d38, #8f081a);
@@ -358,13 +385,13 @@
 
     .options {
       display: grid;
-      gap: 9px;
+      gap: 8px;
     }
 
     .option-btn {
       width: 100%;
-      text-align: left;
-      padding: 12px 15px;
+      text-align: center;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 59, 82, 0.25);
       background: #330a11;
@@ -399,20 +426,21 @@
     .q-feedback {
       margin-top: 10px;
       min-height: 20px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: #ffb3bd;
+      text-align: center;
     }
 
     .quiz-result {
-      margin-top: 16px;
+      margin-top: 14px;
       background: #330a11;
       border: 1px solid rgba(255, 59, 82, 0.4);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       display: none;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: #fff2f4;
       text-align: center;
     }
@@ -422,21 +450,49 @@
        ========================================== */
     .notes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 540px) {
+      .notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .container {
+        padding: 52px 68px 48px 24px;
+      }
+
+      .text-answer-row {
+        flex-direction: row;
+      }
+
+      .text-answer-row input {
+        text-align: left;
+      }
+
+      .check-text-btn {
+        width: auto;
+      }
+
+      .option-btn {
+        text-align: left;
+      }
     }
 
     .note-wrapper {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 215px;
+      min-height: 190px;
+      width: 100%;
     }
 
     .note-card {
       width: 100%;
-      min-height: 210px;
-      padding: 20px;
+      min-height: 185px;
+      padding: 18px;
       cursor: pointer;
       user-select: none;
       display: flex;
@@ -464,7 +520,7 @@
         91% 48%, 98% 72%, 84% 93%, 62% 88%, 39% 97%,
         16% 90%, 3% 69%, 9% 45%, 2% 22%
       );
-      transform: scale(0.84) rotate(-5deg);
+      transform: scale(0.86) rotate(-4deg);
       box-shadow: 0 18px 30px rgba(0, 0, 0, 0.55);
       filter: contrast(1.08);
     }
@@ -479,7 +535,7 @@
         95% 66%, 97% 95%, 68% 93%, 35% 98%, 5% 94%,
         2% 64%, 5% 32%
       );
-      transform: scale(0.91) rotate(2.5deg);
+      transform: scale(0.92) rotate(2deg);
       box-shadow: 0 14px 25px rgba(0, 0, 0, 0.45);
     }
 
@@ -500,7 +556,7 @@
       color: #fff2f4;
       background-color: rgba(58, 12, 20, 0.62);
       background-image:
-        linear-gradient(90deg, transparent 34px, rgba(255, 71, 94, 0.55) 34px, rgba(255, 71, 94, 0.55) 36px, transparent 36px),
+        linear-gradient(90deg, transparent 28px, rgba(255, 71, 94, 0.55) 28px, rgba(255, 71, 94, 0.55) 30px, transparent 30px),
         repeating-linear-gradient(
           180deg,
           transparent 0px,
@@ -513,7 +569,7 @@
         100% 100%, 50% 100%, 0% 100%, 0% 50%
       );
       border-radius: 16px;
-      padding: 20px 18px 22px 46px;
+      padding: 18px 14px 20px 38px;
       transform: scale(1) rotate(0deg);
       box-shadow: 0 16px 35px rgba(0, 0, 0, 0.48);
       justify-content: space-between;
@@ -524,8 +580,8 @@
 
     .note-decor {
       display: none;
-      font-size: 1rem;
-      letter-spacing: 6px;
+      font-size: 0.95rem;
+      letter-spacing: 5px;
       color: #ff7586;
       font-weight: 700;
       width: 100%;
@@ -534,7 +590,7 @@
     .note-open-text {
       display: none;
       font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
-      font-size: 1.72rem;
+      font-size: clamp(1.45rem, 5vw, 1.72rem);
       font-weight: 700;
       color: #fff5f6;
       line-height: 1.25;
@@ -564,15 +620,16 @@
     .final-letter {
       background: #24070c;
       border: 1px solid rgba(255, 59, 82, 0.32);
-      border-radius: 26px;
-      padding: 36px 26px;
-      margin-bottom: 44px;
+      border-radius: 22px;
+      padding: 28px 18px;
+      margin-bottom: 36px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      text-align: center;
     }
 
     .final-text {
-      font-size: 1.06rem;
-      line-height: 1.88;
+      font-size: clamp(0.98rem, 3.9vw, 1.06rem);
+      line-height: 1.85;
       color: #fff2f4;
     }
 
@@ -588,60 +645,60 @@
     .gift-question-box {
       background: #24070c;
       border: 1px solid rgba(255, 59, 82, 0.35);
-      border-radius: 26px;
-      padding: 28px 22px;
+      border-radius: 22px;
+      padding: 24px 16px;
       text-align: center;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
     .gift-question-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
+      font-size: clamp(1.45rem, 5.4vw, 1.75rem);
       font-weight: 700;
       line-height: 1.3;
       color: #fff2f4;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .dodge-arena {
       position: relative;
       width: 100%;
-      height: 170px;
+      height: 185px;
       background: #1a0509;
       border: 1px dashed rgba(255, 92, 112, 0.35);
       border-radius: 18px;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .choice-btn {
-      padding: 12px 26px;
+      padding: 11px 22px;
       border-radius: 12px;
       border: none;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       cursor: pointer;
       user-select: none;
     }
 
     #btn-sim {
+      position: absolute;
+      left: 24%;
+      top: 50%;
+      transform: translate(-50%, -50%);
       background: linear-gradient(135deg, #e11d38, #990b1d);
       color: #ffffff;
       box-shadow: 0 6px 18px rgba(225, 29, 56, 0.35);
-      margin-right: 110px;
       transition: transform 0.15s ease;
     }
 
     #btn-sim:active {
-      transform: scale(0.96);
+      transform: translate(-50%, -50%) scale(0.96);
     }
 
     #btn-nao {
       position: absolute;
-      left: 56%;
+      left: 72%;
       top: 50%;
       transform: translate(-50%, -50%);
       background: #3b0d16;
@@ -652,15 +709,18 @@
     }
 
     .gift-answer-msg {
-      margin-top: 16px;
+      margin-top: 14px;
       min-height: 24px;
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #ff6b7d;
     }
   </style>
 </head>
 <body>
+
+  <!-- ÁUDIO DE FUNDO (coloque o arquivo na mesma pasta do index.html) -->
+  <audio id="bg-music" src="preciso-dizer-que-te-amo.mp3" loop preload="auto"></audio>
 
   <!-- TELA INICIAL: CONTAGEM REGRESSIVA ATÉ 21 DE DEZEMBRO + SENHA -->
   <section id="lock-screen">
@@ -707,6 +767,9 @@
     <div class="rope-knob" id="rope-knob" title="Arraste para baixo para subir a tela">↕</div>
     <div class="rope-label" id="rope-label">Puxe ↓</div>
   </div>
+
+  <!-- BOTÃO DE MÚSICA -->
+  <button type="button" id="music-toggle" aria-label="Pausar ou tocar música">♪ Som</button>
 
   <!-- SITE COMPLETO -->
   <main id="main-site">
@@ -796,6 +859,29 @@
     const lockScreen = document.getElementById("lock-screen");
     const mainSite = document.getElementById("main-site");
     const ropeWidget = document.getElementById("rope-widget");
+    const musicToggle = document.getElementById("music-toggle");
+    const bgMusic = document.getElementById("bg-music");
+
+    function updateMusicButton() {
+      if (!bgMusic) return;
+      musicToggle.textContent = bgMusic.paused ? "♪ Som off" : "♪ Som on";
+    }
+
+    function playBackgroundMusic() {
+      if (!bgMusic) return;
+      bgMusic.volume = 0.45;
+      bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
+    }
+
+    musicToggle.addEventListener("click", () => {
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
+      } else {
+        bgMusic.pause();
+        updateMusicButton();
+      }
+    });
 
     function unlockSite() {
       if (isUnlocked) return;
@@ -803,7 +889,9 @@
       lockScreen.style.display = "none";
       mainSite.style.display = "block";
       ropeWidget.style.display = "flex";
+      musicToggle.style.display = "flex";
       document.body.classList.add("locked-scroll");
+      playBackgroundMusic();
       resetRope();
     }
 
@@ -860,14 +948,14 @@
     const ropeLabel = document.getElementById("rope-label");
     const scrollContent = document.getElementById("scroll-content");
 
-    const MIN_LINE = 85;
+    const MIN_LINE = 70;
     let currentLine = MIN_LINE;
     let dragging = false;
     let dragStartY = 0;
     let dragStartLine = MIN_LINE;
 
     function getMaxLine() {
-      return Math.max(240, window.innerHeight - 135);
+      return Math.max(220, window.innerHeight - 135);
     }
 
     function applyRopeScroll() {
