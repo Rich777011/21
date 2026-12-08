@@ -1091,4 +1091,217 @@
           }
         });
 
-        row.appendChild(input)
+        row.appendChild(input);
+        row.appendChild(checkBtn);
+        card.appendChild(row);
+      } else {
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        const optionButtons = item.options.map((optText) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", () => {
+            if (state.resolved || btn.disabled) return;
+
+            state.attemptsUsed++;
+            if (optText === item.correctOption) {
+              state.resolved = true;
+              state.won = true;
+              btn.classList.add("correct-picked");
+              optionButtons.forEach((b) => (b.disabled = true));
+              feedback.textContent = "Acertou!";
+            } else {
+              btn.classList.add("wrong-picked");
+              btn.disabled = true;
+              if (state.attemptsUsed < state.maxAttempts) {
+                feedback.textContent = "Errou a primeira! Tenta de novo (mais 1 chance).";
+              } else {
+                state.resolved = true;
+                state.won = false;
+                optionButtons.forEach((b) => (b.disabled = true));
+                feedback.textContent = "Errou as 2 chances e perdeu a questão.";
+              }
+            }
+
+            updateChancesBadge();
+            setTimeout(applyRopeScroll, 40);
+          });
+
+          optionsDiv.appendChild(btn);
+          return btn;
+        });
+
+        card.appendChild(optionsDiv);
+      }
+
+      card.appendChild(feedback);
+      quizContainer.appendChild(card);
+    });
+
+    document.getElementById("finish-quiz-btn").addEventListener("click", () => {
+      const resultBox = document.getElementById("quiz-result");
+      resultBox.style.display = "block";
+
+      const pendingCount = questionState.filter((s) => !s.resolved).length;
+      if (pendingCount > 0) {
+        resultBox.textContent = `Ainda faltam ${pendingCount} pergunta(s) para você finalizar.`;
+        applyRopeScroll();
+        return;
+      }
+
+      const hits = questionState.filter((s) => s.won).length;
+      let finalMsg = "";
+
+      if (hits === 0) {
+        finalMsg = "zero acertos? ta de brincadeira kkk";
+      } else if (hits === 1) {
+        finalMsg = "me odeiaa?????";
+      } else if (hits === 2) {
+        finalMsg = "vai ficar sem presentee";
+      } else if (hits === 3) {
+        finalMsg = "ta sabendo.. to devendo uma paçoquinha";
+      } else if (hits === 4) {
+        finalMsg = "quasee bb, to devendo um chocolate";
+      } else if (hits === 5) {
+        finalMsg = "acertou tudo mo!!! to devendo um presente, vc escolhe";
+      }
+
+      resultBox.textContent = `${hits}/5 acertos — ${finalMsg}`;
+      applyRopeScroll();
+    });
+
+    // ==========================================
+    // 5. 6 BILHETES (3 TOQUES PARA DESAMASSAR, SEM TEXTO AMASSADO)
+    // ==========================================
+    const notesData = [
+      {
+        text: "amo quando você manda audio cantando",
+        topDecor: "✦ ♪ ✦",
+        bottomDecor: "♥ ✦ ♥"
+      },
+      {
+        text: "amo quando você me da abraços demorados",
+        topDecor: "♥ ✦ ♥",
+        bottomDecor: "✦ ♥ ✦"
+      },
+      {
+        text: "amo quando você me manda foto aleatória",
+        topDecor: "✦ ✿ ✦",
+        bottomDecor: "♥ ✦ ♥"
+      },
+      {
+        text: "amo quando você diz que lembrou de mim em coisas da sua rotina",
+        topDecor: "✦ ♥ ✦",
+        bottomDecor: "✿ ✦ ✿"
+      },
+      {
+        text: "amo quando você ri alto",
+        topDecor: "♥ ✦ ♥",
+        bottomDecor: "✦ ♪ ✦"
+      },
+      {
+        text: "amo quando você fala outra língua rs",
+        topDecor: "✦ ♥ ✦",
+        bottomDecor: "♥ ✦ ♥"
+      }
+    ];
+
+    const notesGrid = document.getElementById("notes-grid");
+
+    notesData.forEach((item) => {
+      let stage = 0;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "note-wrapper";
+
+      const card = document.createElement("div");
+      card.className = "note-card crumple-0";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-expanded", "false");
+
+      const topDecor = document.createElement("div");
+      topDecor.className = "note-decor";
+      topDecor.textContent = item.topDecor;
+
+      const openText = document.createElement("div");
+      openText.className = "note-open-text";
+      openText.textContent = item.text;
+
+      const bottomDecor = document.createElement("div");
+      bottomDecor.className = "note-decor";
+      bottomDecor.textContent = item.bottomDecor;
+
+      card.appendChild(topDecor);
+      card.appendChild(openText);
+      card.appendChild(bottomDecor);
+
+      function updateNoteVisual() {
+        card.className = `note-card crumple-${stage}`;
+        card.setAttribute("aria-expanded", String(stage === 3));
+        setTimeout(applyRopeScroll, 50);
+      }
+
+      function handleTap() {
+        if (stage < 3) {
+          stage++;
+        } else {
+          stage = 0;
+        }
+        updateNoteVisual();
+      }
+
+      card.addEventListener("click", handleTap);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleTap();
+        }
+      });
+
+      wrapper.appendChild(card);
+      notesGrid.appendChild(wrapper);
+    });
+
+    // ==========================================
+    // 6. BOTÃO "NÃO" QUE MUDA DE LUGAR ALEATORIAMENTE
+    // ==========================================
+    const dodgeArena = document.getElementById("dodge-arena");
+    const btnSim = document.getElementById("btn-sim");
+    const btnNao = document.getElementById("btn-nao");
+    const giftAnswerMsg = document.getElementById("gift-answer-msg");
+
+    function moveNoButtonRandomly(e) {
+      if (e) e.preventDefault();
+
+      const arenaWidth = dodgeArena.clientWidth;
+      const arenaHeight = dodgeArena.clientHeight;
+      const btnWidth = btnNao.offsetWidth;
+      const btnHeight = btnNao.offsetHeight;
+
+      const pad = 12;
+      const maxLeft = Math.max(pad, arenaWidth - btnWidth - pad);
+      const maxTop = Math.max(pad, arenaHeight - btnHeight - pad);
+
+      const randomLeft = Math.floor(pad + Math.random() * (maxLeft - pad));
+      const randomTop = Math.floor(pad + Math.random() * (maxTop - pad));
+
+      btnNao.style.transform = "none";
+      btnNao.style.left = randomLeft + "px";
+      btnNao.style.top = randomTop + "px";
+    }
+
+    btnNao.addEventListener("pointerdown", moveNoButtonRandomly);
+    btnNao.addEventListener("click", moveNoButtonRandomly);
+
+    btnSim.addEventListener("click", () => {
+      giftAnswerMsg.textContent = "Sabia que você ia concordar rs ❤️";
+      applyRopeScroll();
+    });
+  </script>
+</body>
+</html>
