@@ -12,6 +12,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -163,6 +164,7 @@
       flex-direction: column;
       align-items: center;
       user-select: none;
+      -webkit-user-select: none;
       touch-action: none;
       opacity: 0.52;
       transition: opacity 0.2s ease;
@@ -252,6 +254,8 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(6px);
       opacity: 0.78;
@@ -508,6 +512,7 @@
       padding: 18px;
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -696,6 +701,14 @@
       font-size: 0.94rem;
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      outline: none;
+    }
+
+    .choice-btn:focus,
+    .choice-btn:focus-visible {
+      outline: none;
     }
 
     #btn-sim {
@@ -1386,8 +1399,16 @@
     const btnNao = document.getElementById("btn-nao");
     const giftAnswerMsg = document.getElementById("gift-answer-msg");
 
+    function clearSelection() {
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (sel && sel.removeAllRanges) {
+        sel.removeAllRanges();
+      }
+    }
+
     function moveNoButtonRandomly(e) {
       if (e) e.preventDefault();
+      clearSelection();
 
       const arenaWidth = dodgeArena.clientWidth;
       const arenaHeight = dodgeArena.clientHeight;
@@ -1404,12 +1425,15 @@
       btnNao.style.transform = "none";
       btnNao.style.left = randomLeft + "px";
       btnNao.style.top = randomTop + "px";
+      btnNao.blur();
     }
 
     btnNao.addEventListener("pointerdown", moveNoButtonRandomly);
     btnNao.addEventListener("click", moveNoButtonRandomly);
 
     btnSim.addEventListener("click", () => {
+      clearSelection();
+      btnSim.blur();
       giftAnswerMsg.textContent = "Sabia que você ia concordar rs ❤️";
       applyRopeScroll();
     });
